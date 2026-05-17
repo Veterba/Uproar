@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar';
+import ScrollProgress from './components/ScrollProgress';
 import Hero from './components/Hero';
 import ProblemSection from './components/ProblemSection';
 import InverseSection from './components/InverseSection';
@@ -16,6 +17,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-bg text-ink antialiased">
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />

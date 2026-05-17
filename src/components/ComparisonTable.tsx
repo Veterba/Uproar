@@ -13,7 +13,7 @@ type Row = {
   uproar: Cell;
 };
 
-const yes = <Check className="h-5 w-5 text-deep" aria-label="Yes" />;
+const yes = <Check className="h-5 w-5 text-accent-cool" aria-label="Yes" />;
 const no = <X className="h-5 w-5 text-mute/60" aria-label="No" />;
 
 const rows: Row[] = [

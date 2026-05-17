@@ -26,20 +26,22 @@ const Button = forwardRef<HTMLAnchorElement, Props>(function Button(
       <a
         ref={ref}
         className={clsx(
-          'group inline-flex items-center gap-1.5 font-medium text-ink',
-          'transition-colors duration-300 ease-apple',
+          'group inline-flex items-center justify-center rounded-full bg-white text-ink font-medium',
+          'shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.04)]',
+          'transition-all duration-300 ease-apple',
+          'hover:shadow-[0_2px_6px_rgba(0,0,0,0.08),0_12px_28px_-8px_rgba(0,0,0,0.12)]',
+          'active:scale-[0.99]',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30 focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
-          'rounded-full',
+          'cursor-pointer select-none',
+          sizeMap[size],
           className,
         )}
         {...rest}
       >
-        <span className="relative after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 after:ease-apple group-hover:after:scale-x-100">
-          {children}
-        </span>
+        <span>{children}</span>
         <ArrowRight
           aria-hidden
-          className="h-4 w-4 transition-transform duration-300 ease-apple group-hover:translate-x-0.5"
+          className="ml-2 h-4 w-4 transition-transform duration-300 ease-apple group-hover:translate-x-0.5"
         />
       </a>
     );

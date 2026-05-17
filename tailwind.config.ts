@@ -12,6 +12,10 @@ const config: Config = {
         warm: '#C2410C',
         deep: '#1F3A5F',
         rule: '#E5E5E0',
+        // Identity accents — used sparingly, in defined places only
+        'accent-cool': '#2563EB',
+        'accent-purple': '#6D28D9',
+        'accent-green': '#15803D',
       },
       fontFamily: {
         sans: [

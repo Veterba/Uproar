@@ -2,96 +2,117 @@ import { motion, useReducedMotion } from 'framer-motion';
 import SectionHeader from './ui/SectionHeader';
 import { EASE_APPLE, fadeUp, inViewOnce, reducedVariants } from '../lib/motion';
 
-type Block = {
-  label: string;
-  sublabel: string;
-  pct: number; // 0..100
-  tone: 'mute' | 'beige' | 'warm';
-};
+const COLUMN_HEIGHT = 'h-[420px] sm:h-[460px] md:h-[520px]';
 
-const generic: Block[] = [
-  { label: '99%', sublabel: 'Internet data', pct: 99, tone: 'mute' },
-  { label: '1%', sublabel: 'Your context', pct: 1, tone: 'beige' },
-];
-
-const uproar: Block[] = [
-  { label: '70%', sublabel: 'Your company', pct: 70, tone: 'beige' },
-  { label: '30%', sublabel: 'Industry context', pct: 30, tone: 'mute' },
-];
-
-function toneClass(tone: Block['tone']) {
-  if (tone === 'beige') return 'bg-[#E8E0CE]';
-  if (tone === 'warm') return 'bg-warm/15';
-  return 'bg-[#ECECEA]';
+function BarBlock({
+  flex,
+  bg,
+  delay,
+  reduced,
+  children,
+  className,
+}: {
+  flex: number;
+  bg: string;
+  delay: number;
+  reduced: boolean | null;
+  children?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      initial={reduced ? { opacity: 0 } : { scaleY: 0, opacity: 0 }}
+      whileInView={reduced ? { opacity: 1 } : { scaleY: 1, opacity: 1 }}
+      viewport={inViewOnce}
+      transition={{ duration: reduced ? 0.01 : 0.9, ease: EASE_APPLE, delay }}
+      style={{ flex, background: bg, transformOrigin: 'bottom' }}
+      className={`relative w-full ${className ?? ''}`}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
-function Stack({
-  title,
-  blocks,
-  highlightTop,
-  delayBase = 0,
-}: {
-  title: string;
-  blocks: Block[];
-  highlightTop?: boolean;
-  delayBase?: number;
-}) {
-  const reduced = useReducedMotion();
-  const total = 360; // px height on desktop
+function GenericStack({ reduced }: { reduced: boolean | null }) {
   return (
-    <div className="flex flex-col items-center">
-      <p className="text-[12px] uppercase tracking-[0.18em] text-mute mb-4">{title}</p>
-      <div
-        className="flex w-full max-w-[260px] flex-col gap-1.5"
-        style={{ height: total }}
-      >
-        {blocks.map((b, i) => {
-          const heightPx = Math.max(28, (b.pct / 100) * total);
-          const isFirst = i === 0;
-          const shouldUnderline = highlightTop && isFirst;
-          return (
-            <motion.div
-              key={b.sublabel}
-              initial={{ height: reduced ? heightPx : 0 }}
-              whileInView={{ height: heightPx }}
-              viewport={inViewOnce}
-              transition={{
-                duration: reduced ? 0.01 : 1.1,
-                ease: EASE_APPLE,
-                delay: reduced ? 0 : delayBase + i * 0.15,
-              }}
-              className={`relative w-full overflow-hidden rounded-2xl ${toneClass(b.tone)}`}
+    <div className="flex flex-col items-stretch">
+      <p className="text-[12px] uppercase tracking-[0.18em] text-mute mb-4">Generic AI</p>
+      <div className={`flex flex-col ${COLUMN_HEIGHT} w-full rounded-3xl overflow-hidden`}>
+        <BarBlock flex={99} bg="#E8E8E5" delay={0.05} reduced={reduced} className="flex items-end">
+          <div className="p-6 sm:p-7">
+            <div
+              className="font-semibold tracking-tight text-ink"
+              style={{ fontSize: 'clamp(2.25rem, 4vw, 3rem)', lineHeight: 1 }}
             >
-              <div className="absolute inset-0 flex flex-col justify-end p-4 sm:p-5">
-                <div className="flex items-baseline gap-2">
-                  <span
-                    className="font-semibold tracking-tight text-ink"
-                    style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}
-                  >
-                    {b.label}
-                  </span>
-                  <span className="text-[13px] text-mute">{b.sublabel}</span>
-                </div>
-                {shouldUnderline && (
-                  <motion.span
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={inViewOnce}
-                    transition={{
-                      duration: 0.8,
-                      ease: EASE_APPLE,
-                      delay: reduced ? 0 : delayBase + 1.0,
-                    }}
-                    style={{ originX: 0 }}
-                    className="mt-2 block h-[2px] w-16 bg-warm"
-                    aria-hidden
-                  />
-                )}
-              </div>
-            </motion.div>
-          );
-        })}
+              99%
+            </div>
+            <div className="mt-1.5 text-[13px] text-mute">Internet data</div>
+          </div>
+        </BarBlock>
+        {/* 1% strip — no label inside; label sits outside below */}
+        <BarBlock flex={1} bg="#C2410C" delay={0.55} reduced={reduced} />
       </div>
+
+      {/* Outside label for the 1% strip */}
+      <motion.div
+        initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
+        whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        viewport={inViewOnce}
+        transition={{ duration: reduced ? 0.01 : 0.6, ease: EASE_APPLE, delay: 0.95 }}
+        className="mt-3 ml-2 flex items-center gap-2"
+      >
+        <span aria-hidden className="h-px w-3 bg-warm" />
+        <span className="text-[13px] text-mute">
+          <span className="font-semibold text-ink">1%</span> Your context
+        </span>
+      </motion.div>
+    </div>
+  );
+}
+
+function UproarStack({ reduced }: { reduced: boolean | null }) {
+  return (
+    <div className="flex flex-col items-stretch">
+      <p className="text-[12px] uppercase tracking-[0.18em] text-mute mb-4">Uproar AI</p>
+      <div className={`flex flex-col ${COLUMN_HEIGHT} w-full rounded-3xl overflow-hidden`}>
+        <BarBlock flex={70} bg="#E8E0CE" delay={0.25} reduced={reduced} className="flex items-end">
+          <div className="p-6 sm:p-7">
+            <div className="flex items-baseline gap-3">
+              <span
+                className="font-semibold tracking-tight text-ink"
+                style={{ fontSize: 'clamp(2.25rem, 4vw, 3rem)', lineHeight: 1 }}
+              >
+                70%
+              </span>
+              <span className="text-[13px] text-mute">Your company</span>
+            </div>
+            <motion.span
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={inViewOnce}
+              transition={{ duration: 0.8, ease: EASE_APPLE, delay: 1.15 }}
+              style={{ originX: 0 }}
+              className="mt-3 block h-[2px] w-16 bg-warm"
+              aria-hidden
+            />
+          </div>
+        </BarBlock>
+        <BarBlock flex={30} bg="#ECECEA" delay={0.45} reduced={reduced} className="flex items-end">
+          <div className="p-6 sm:p-7">
+            <div className="flex items-baseline gap-3">
+              <span
+                className="font-semibold tracking-tight text-ink"
+                style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', lineHeight: 1 }}
+              >
+                30%
+              </span>
+              <span className="text-[13px] text-mute">Industry context</span>
+            </div>
+          </div>
+        </BarBlock>
+      </div>
+      {/* Spacer to match the height of the GenericStack's outside label row */}
+      <div aria-hidden className="mt-3 h-[18px]" />
     </div>
   );
 }
@@ -114,9 +135,9 @@ export default function InverseSection() {
           }
         />
 
-        <div className="mt-16 md:mt-20 grid grid-cols-2 gap-8 md:gap-20">
-          <Stack title="Generic AI" blocks={generic} />
-          <Stack title="Uproar AI" blocks={uproar} highlightTop delayBase={0.6} />
+        <div className="mt-16 md:mt-20 grid grid-cols-2 gap-6 md:gap-12">
+          <GenericStack reduced={reduced} />
+          <UproarStack reduced={reduced} />
         </div>
 
         <motion.p

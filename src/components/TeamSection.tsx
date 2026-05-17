@@ -3,13 +3,22 @@ import SectionHeader from './ui/SectionHeader';
 import Card from './ui/Card';
 import { fadeUp, inViewOnce, reducedVariants, staggerContainer } from '../lib/motion';
 
+type Member = {
+  initial: string;
+  name: string;
+  role: string;
+  color: string; // identity color (hex)
+  description: string;
+  tasks: string[];
+};
+
 // TODO: replace these placeholder avatars with real illustrations.
-const team = [
+const team: Member[] = [
   {
     initial: 'A',
     name: 'Anna',
     role: 'External communication',
-    bg: '#EDE6D8',
+    color: '#C2410C',
     description:
       'Writes the emails, social posts, press releases, and newsletters that go out under your name. Trained on how you actually sound, not how a model thinks you should.',
     tasks: ['Customer emails', 'Press releases', 'Newsletters'],
@@ -18,7 +27,7 @@ const team = [
     initial: 'E',
     name: 'Erik',
     role: 'Internal documentation',
-    bg: '#E2E6E4',
+    color: '#2563EB',
     description:
       'Keeps meeting notes, procedures, wikis, and training materials current. The institutional memory that doesn’t leave when an employee does.',
     tasks: ['Meeting notes', 'Procedures', 'Onboarding'],
@@ -27,7 +36,7 @@ const team = [
     initial: 'M',
     name: 'Magnus',
     role: 'Visual sketches and concepts',
-    bg: '#E8E0D2',
+    color: '#6D28D9',
     description:
       'Trained on the company’s brand book and past visual work. Drafts the first versions of layouts, mockups, and concepts that already look like yours.',
     tasks: ['Brand drafts', 'Concept boards', 'Mockups'],
@@ -36,20 +45,34 @@ const team = [
     initial: 'L',
     name: 'Lise',
     role: 'Cross-department translator',
-    bg: '#E6E2DA',
+    color: '#15803D',
     description:
       'Sits in Slack or Teams and translates between technical, marketing, and business teams in real time. Speaks every dialect of your company.',
     tasks: ['Slack / Teams', 'Real-time triage', 'Briefs'],
   },
 ];
 
-function Avatar({ initial, bg }: { initial: string; bg: string }) {
+function hexToRgba(hex: string, alpha: number) {
+  const v = hex.replace('#', '');
+  const r = parseInt(v.slice(0, 2), 16);
+  const g = parseInt(v.slice(2, 4), 16);
+  const b = parseInt(v.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function Avatar({ initial, color }: { initial: string; color: string }) {
   return (
     <div
-      className="relative aspect-[5/3] w-full overflow-hidden rounded-2xl ring-1 ring-black/[0.04] transition-transform duration-500 ease-apple group-hover:scale-[1.02]"
-      style={{ background: bg }}
+      className="relative aspect-[5/3] w-full overflow-hidden rounded-2xl transition-all duration-500 ease-apple group-hover:scale-[1.02]"
+      style={{
+        background: hexToRgba(color, 0.1),
+        boxShadow: `inset 0 0 0 1px ${hexToRgba(color, 0.08)}`,
+      }}
     >
-      <span className="absolute inset-0 flex items-center justify-center text-6xl md:text-7xl font-semibold tracking-tight text-ink/80">
+      <span
+        className="absolute inset-0 flex items-center justify-center text-6xl md:text-7xl font-semibold tracking-tight"
+        style={{ color }}
+      >
         {initial}
       </span>
     </div>
@@ -79,10 +102,15 @@ export default function TeamSection() {
           {team.map((m) => (
             <motion.li key={m.name} variants={childVariant} className="group">
               <Card tone="white" interactive className="h-full !p-6 md:!p-7 flex flex-col">
-                <Avatar initial={m.initial} bg={m.bg} />
+                <Avatar initial={m.initial} color={m.color} />
                 <div className="mt-6 flex-1">
                   <h3 className="text-2xl font-semibold tracking-tight text-ink">{m.name}</h3>
-                  <p className="mt-1 text-[13px] uppercase tracking-[0.14em] text-mute">
+                  <p className="mt-1.5 flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-mute">
+                    <span
+                      aria-hidden
+                      className="inline-block h-1.5 w-1.5 rounded-full"
+                      style={{ background: m.color }}
+                    />
                     {m.role}
                   </p>
                   <p className="mt-4 text-[15px] leading-relaxed text-ink/75">
@@ -93,7 +121,11 @@ export default function TeamSection() {
                   {m.tasks.map((t) => (
                     <li
                       key={t}
-                      className="rounded-full bg-bgAlt px-3 py-1 text-[12px] text-ink/70"
+                      className="rounded-full px-3 py-1 text-[12px] font-medium"
+                      style={{
+                        background: hexToRgba(m.color, 0.08),
+                        color: m.color,
+                      }}
                     >
                       {t}
                     </li>

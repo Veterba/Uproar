@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// If your GitHub Pages repo has a different name, change this string.
-const REPO_NAME = 'B2B_School';
+// Must match the GitHub repo name exactly (case-sensitive).
+// Repo: https://github.com/Veterba/Uproar  →  served at /Uproar/
+const REPO_NAME = 'Uproar';
 
 export default defineConfig({
   plugins: [react()],

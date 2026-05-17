@@ -100,6 +100,27 @@ export default function Hero() {
         Trusted by communication teams across Europe
       </motion.p>
 
+      {/* TODO: replace with real client logos once we have them */}
+      <motion.div
+        initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+        animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: EASE_APPLE, delay: 0.6 }}
+        className="mt-6 flex flex-wrap justify-center items-center gap-x-10 gap-y-4 px-4"
+        aria-label="Customer placeholders"
+      >
+        {['Nordlys', 'Fjord & Co.', 'Bergen Studio', 'Aurora', 'Halden Forlag', 'Vega Labs'].map(
+          (name) => (
+            <span
+              key={name}
+              className="text-mute/40 text-sm font-medium tracking-wide select-none"
+              style={{ fontFeatureSettings: '"ss01"' }}
+            >
+              {name}
+            </span>
+          ),
+        )}
+      </motion.div>
+
       {/* scroll indicator */}
       <motion.a
         href="#problem"

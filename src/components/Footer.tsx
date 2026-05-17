@@ -1,11 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
 const marqueeItems = [
-  'Built in Norway',
-  'Your voice. Your AI.',
   '70% you. 30% world. 100% yours.',
   'GDPR-native',
   'Trained on your data',
+  'Built in Norway',
+  'Your voice. Your AI.',
 ];
 
 const columns = [
@@ -35,14 +35,30 @@ const columns = [
   },
 ];
 
+function MarqueeRow() {
+  return (
+    <ul className="flex shrink-0 items-center" aria-hidden>
+      {marqueeItems.map((t) => (
+        <li key={t} className="flex items-center">
+          <span className="px-6 text-mute uppercase tracking-[0.2em] text-xs font-medium select-none">
+            {t}
+          </span>
+          <span className="text-mute/30 text-xs select-none" aria-hidden>
+            ·
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Marquee() {
   const reduced = useReducedMotion();
-  const items = Array.from({ length: 4 }, () => marqueeItems).flat();
 
   return (
-    <div className="relative overflow-hidden border-y border-rule bg-bg py-5">
+    <div className="relative overflow-hidden border-y border-rule bg-bg py-6">
       <motion.div
-        className="flex w-max gap-12 whitespace-nowrap text-[12px] uppercase tracking-[0.18em] text-mute/70"
+        className="flex w-max"
         animate={reduced ? undefined : { x: ['0%', '-50%'] }}
         transition={{
           duration: 40,
@@ -51,12 +67,8 @@ function Marquee() {
         }}
         style={{ willChange: 'transform' }}
       >
-        {items.map((t, i) => (
-          <span key={`${t}-${i}`} className="flex items-center gap-12">
-            {t}
-            <span aria-hidden className="h-1 w-1 rounded-full bg-mute/40" />
-          </span>
-        ))}
+        <MarqueeRow />
+        <MarqueeRow />
       </motion.div>
     </div>
   );
